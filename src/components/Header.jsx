@@ -1,4 +1,4 @@
-export default function Footer() {
+export default function Header( {cart}) {
     return (
         <>
             <header className="py-5 header">
@@ -16,8 +16,12 @@ export default function Footer() {
                                 <img className="img-fluid" src="./img/carrito.png" alt="imagen carrito" />
 
                                 <div id="carrito" className="bg-white p-3">
-                                    <p className="text-center">El carrito esta vacio</p>
-                                    <table className="w-100 table">
+                                    {
+                                        cart.length === 0? (
+                                            <p className="text-center">El carrito esta vacio</p>
+                                        ): (
+                                            <>
+                                                <table className="w-100 table">
                                         <thead>
                                             <tr>
                                                 <th>Imagen</th>
@@ -61,10 +65,15 @@ export default function Footer() {
                                                 </td>
                                             </tr>
                                         </tbody>
-                                    </table>
+                                                </table>
 
-                                    <p className="text-end">Total pagar: <span className="fw-bold">$899</span></p>
-                                    <button className="btn btn-dark w-100 mt-3 p-2">Vaciar Carrito</button>
+                                                <p className="text-end">Total pagar: <span className="fw-bold">$899</span></p>
+                                                <button className="btn btn-dark w-100 mt-3 p-2">Vaciar Carrito</button>
+                                            </>
+                                        )
+                                    }
+                                    
+
                                 </div>
                             </div>
                         </nav>
