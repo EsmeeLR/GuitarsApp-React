@@ -20,5 +20,6 @@ export default function Footer({ guitar, addGuitar }){
             </div>
         </div>
         </>
+        
     )
 }
